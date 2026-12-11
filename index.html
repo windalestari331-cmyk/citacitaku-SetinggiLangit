@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cita-citaku Setinggi Langit - TK Kelompok B</title>
+  <!-- Google Fonts ramah anak -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Latar Belakang Animasi Langit -->
+  <div class="sky-bg" aria-hidden="true">
+    <div class="rainbow"></div>
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="cloud cloud-3">☁️</div>
+    <div class="star star-1">⭐</div>
+    <div class="star star-2">✨</div>
+    <div class="star star-3">🌟</div>
+    <div class="balloon balloon-1">🎈</div>
+    <div class="balloon balloon-2">🎈</div>
+  </div>
+
+  <!-- Bilah Navigasi Atas -->
+  <header class="top-bar" id="topBar" style="display: none;">
+    <button class="btn-nav btn-home" onclick="goHome()" title="Kembali ke Menu Utama">
+      🏠 <span>Beranda</span>
+    </button>
+    <div class="star-counter" title="Bintang Prestasimu">
+      ⭐ <span id="globalStars">0</span> Bintang
+    </div>
+    <button class="btn-nav btn-audio" id="audioToggleBtn" onclick="toggleAudio()" title="Atur Suara">
+      🔊 <span id="audioLabel">Suara Aktif</span>
+    </button>
+  </header>
+
+  <!-- Kontainer Utama -->
+  <main class="app-container">
+
+    <!-- 1. HALAMAN PEMBUKA (SPLASH SCREEN) -->
+    <section id="page-splash" class="page active">
+      <div class="splash-card">
+        <button class="btn-nav btn-audio floating-audio" id="splashAudioBtn" onclick="toggleAudio()">
+          🔊 <span>Suara Aktif</span>
+        </button>
+
+        <div class="hero-characters">
+          <span class="char-bounce" style="--d:0s">👩‍⚕️</span>
+          <span class="char-bounce" style="--d:0.2s">👨‍✈️</span>
+          <span class="char-bounce" style="--d:0.4s">👩‍🏫</span>
+          <span class="char-bounce" style="--d:0.6s">👨‍🚒</span>
+          <span class="char-bounce" style="--d:0.8s">👩‍🚀</span>
+        </div>
+
+        <h1 class="main-title">CITA-CITAKU<br>SETINGGI LANGIT</h1>
+        <p class="subtitle">Media Belajar & Bermain Anak TK Kelompok B</p>
+
+        <div class="name-input-box">
+          <label for="childNameInput">Siapa namamu? (Boleh dikosongkan)</label>
+          <input type="text" id="childNameInput" placeholder="Ketik namamu di sini..." maxlength="25">
+        </div>
+
+        <button class="btn-big btn-start" onclick="startLearning()">
+          🚀 MULAI BELAJAR
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. MENU UTAMA -->
+    <section id="page-menu" class="page">
+      <div class="page-header">
+        <h2>Halo <span id="displayChildName">Teman Hebat</span>! 👋</h2>
+        <p>Pilih kegiatan seru yang ingin kamu lakukan hari ini:</p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card card-blue" onclick="openSection('profesi')">
+          <div class="menu-icon">👩‍⚕️</div>
+          <h3>1. Ayo Mengenal Profesi</h3>
+          <p>Belajar tugas 10 pekerjaan hebat</p>
+        </button>
+
+        <button class="menu-card card-green" onclick="openSection('alat')">
+          <div class="menu-icon">🧰</div>
+          <h3>2. Ayo Melihat Alat Kerja</h3>
+          <p>Kenali benda dan tempat kerjanya</p>
+        </button>
+
+        <button class="menu-card card-orange" onclick="openSection('bermain')">
+          <div class="menu-icon">🎮</div>
+          <h3>3. Ayo Bermain</h3>
+          <p>3 permainan tebak-tebakan seru</p>
+        </button>
+
+        <button class="menu-card card-purple" onclick="openSection('kuis')">
+          <div class="menu-icon">❓</div>
+          <h3>4. Ayo Menjawab Kuis</h3>
+          <p>10 kuis bergambar berhadiah bintang</p>
+        </button>
+
+        <button class="menu-card card-pink" onclick="openSection('citacita')">
+          <div class="menu-icon">🌈</div>
+          <h3>5. Apa Cita-citaku?</h3>
+          <p>Pilih profesi impianmu sekarang</p>
+        </button>
+
+        <button class="menu-card card-yellow" onclick="openSection('prestasi')">
+          <div class="menu-icon">🏆</div>
+          <h3>6. Bintang Prestasi</h3>
+          <p>Lihat sertifikat & kirim ke Guru</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. MATERI PENGENALAN PROFESI -->
+    <section id="page-profesi" class="page">
+      <div class="page-header">
+        <h2>Ayo Mengenal Profesi</h2>
+        <p>Sentuh gambar untuk mendengarkan ceritanya!</p>
+      </div>
+
+      <!-- Pilihan Cepat 10 Profesi -->
+      <div class="profesi-pills" id="profesiPills"></div>
+
+      <!-- Kartu Detail Profesi -->
+      <div class="profesi-viewer" id="profesiViewer">
+        <div class="profesi-card-main">
+          <div class="profesi-emoji-hero" id="profEmoji" onclick="replayProfesiAudio()">👩‍⚕️</div>
+          <h3 id="profName">Dokter</h3>
+          <p class="prof-desc" id="profDesc">Memeriksa dan mengobati orang sakit agar sehat kembali.</p>
+
+          <div class="prof-details-row">
+            <div class="detail-box">
+              <span class="detail-icon" id="profToolIcon">🩺</span>
+              <div>
+                <small>Alat Kerja:</small>
+                <strong id="profToolName">Stetoskop</strong>
+              </div>
+            </div>
+            <div class="detail-box">
+              <span class="detail-icon" id="profPlaceIcon">🏥</span>
+              <div>
+                <small>Tempat Bekerja:</small>
+                <strong id="profPlaceName">Rumah Sakit</strong>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-action btn-speak" onclick="replayProfesiAudio()">
+            🔊 Dengarkan Penjelasan Lagi
+          </button>
+        </div>
+
+        <div class="nav-bottom-controls">
+          <button class="btn-ctrl" onclick="prevProfesi()">⬅️ Sebelumnya</button>
+          <span class="counter-badge" id="profCounter">1 / 10</span>
+          <button class="btn-ctrl" onclick="nextProfesi()">Selanjutnya ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AYO MELIHAT ALAT KERJA & TEMPAT KERJA -->
+    <section id="page-alat" class="page">
+      <div class="page-header">
+        <h2>Ayo Melihat Alat & Tempat Kerja</h2>
+        <p>Sentuh setiap kartu untuk mendengar penjelasan suaranya!</p>
+      </div>
+      <div class="alat-grid" id="alatGrid"></div>
+    </section>
+
+    <!-- 5. AYO BERMAIN (3 JENIS PERMAINAN) -->
+    <section id="page-bermain" class="page">
+      <div class="page-header">
+        <h2>Ayo Bermain Sambil Belajar!</h2>
+        <div class="game-tabs">
+          <button class="tab-btn active" id="tabGame1" onclick="switchGame(1)">1. Tebak Profesi</button>
+          <button class="tab-btn" id="tabGame2" onclick="switchGame(2)">2. Pasangkan Alat</button>
+          <button class="tab-btn" id="tabGame3" onclick="switchGame(3)">3. Tempat Bekerja</button>
+        </div>
+      </div>
+
+      <div class="game-board" id="gameBoard">
+        <div class="game-prompt-box">
+          <div class="game-question-visual" id="gameVisual">👨‍🚒</div>
+          <h3 id="gameQuestionText">Siapakah aku? Aku memadamkan api.</h3>
+          <button class="btn-mini-speak" onclick="speakGamePrompt()">🔊 Ulangi Soal</button>
+        </div>
+
+        <div class="game-options-grid" id="gameOptions"></div>
+      </div>
+    </section>
+
+    <!-- 6. KUIS INTERAKTIF (10 PERTANYAAN) -->
+    <section id="page-kuis" class="page">
+      <div class="page-header">
+        <h2>Kuis Cita-citaku</h2>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+        <p id="quizProgressText">Pertanyaan 1 dari 10</p>
+      </div>
+
+      <!-- Area Soal Kuis -->
+      <div class="quiz-card" id="quizArea">
+        <div class="quiz-visual" id="quizVisual">🩺</div>
+        <h3 class="quiz-question" id="quizQuestion">Alat ini dipakai oleh siapa ya?</h3>
+        <button class="btn-mini-speak" onclick="speakQuizQuestion()">🔊 Dengarkan Pertanyaan</button>
+
+        <div class="quiz-options-grid" id="quizOptions"></div>
+      </div>
+
+      <!-- Area Hasil Akhir Kuis -->
+      <div class="quiz-result-card" id="quizResultArea" style="display: none;">
+        <div class="trophy-anim">🌟🏆🌟</div>
+        <h2>Luar Biasa, Kamu Hebat!</h2>
+        <p class="result-score">Jawaban Benar: <strong id="finalQuizScore">0</strong> dari 10</p>
+        <div class="earned-stars-display" id="earnedStarsDisplay">⭐⭐⭐⭐⭐</div>
+        <p class="motivational-msg">Semua usaha belajarmu sangat membanggakan!</p>
+        <div class="result-actions">
+          <button class="btn-ctrl" onclick="restartQuiz()">🔄 Ulangi Kuis</button>
+          <button class="btn-big btn-primary" onclick="openSection('citacita')">Lanjut Pilih Cita-cita ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. AKTIVITAS "APA CITA-CITAKU?" -->
+    <section id="page-citacita" class="page">
+      <div class="page-header">
+        <h2>Apa Cita-citamu?</h2>
+        <p>Pilih profesi yang paling kamu sukai!</p>
+      </div>
+
+      <!-- Langkah 1: Pilih Profesi -->
+      <div class="dream-step">
+        <h3>1. Aku ingin menjadi seorang:</h3>
+        <div class="dream-prof-grid" id="dreamProfGrid"></div>
+      </div>
+
+      <!-- Langkah 2: Pilih Alasan -->
+      <div class="dream-step" id="dreamReasonStep" style="display: none;">
+        <h3>2. Mengapa kamu menyukai profesi ini?</h3>
+        <div class="reason-pills" id="reasonPills"></div>
+      </div>
+
+      <!-- Langkah 3: Hasil Ilustrasi Diri & Suara -->
+      <div class="dream-result-box" id="dreamResultBox" style="display: none;">
+        <div class="dream-mirror">
+          <div class="dream-badge">✨ CITA-CITAKU ✨</div>
+          <div class="dream-avatar" id="dreamAvatar">👩‍🚀</div>
+          <h2 id="dreamStatement">"Aku ingin menjadi seorang Astronaut!"</h2>
+          <p id="dreamReasonText">Karena aku ingin menjelajah luar angkasa dan melihat bintang.</p>
+        </div>
+        <div class="dream-buttons">
+          <button class="btn-action btn-speak" onclick="speakMyDream()">🔊 Dengarkan Cita-citaku</button>
+          <button class="btn-big btn-start" onclick="openSection('prestasi')">🏆 Lihat Sertifikatku</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HALAMAN PENGHARGAAN & SERTIFIKAT -->
+    <section id="page-prestasi" class="page">
+      <div class="certificate-wrapper" id="certificateArea">
+        <div class="certificate-border">
+          <div class="cert-header">🏅 SERTIFIKAT BINTANG PRESTASI 🏅</div>
+          <p class="cert-sub">Diberikan dengan bangga kepada:</p>
+          <h2 class="cert-name" id="certChildName">Anak Hebat TK Kelompok B</h2>
+
+          <div class="cert-dream-showcase">
+            <span class="cert-emoji" id="certProfEmoji">🌟</span>
+            <div>
+              <p>Cita-cita Impian:</p>
+              <strong id="certProfName">Belum Dipilih</strong>
+            </div>
+          </div>
+
+          <div class="cert-stats">
+            <div class="stat-pill">✅ Jawaban Kuis Benar: <strong id="certQuizScore">0/10</strong></div>
+            <div class="stat-pill">⭐ Total Bintang: <strong id="certTotalStars">0</strong></div>
+          </div>
+
+          <p class="cert-quote">"Teruslah belajar, rajin membaca, dan raih cita-citamu setinggi langit!"</p>
+          <div class="cert-date" id="certDate">Tanggal Kegiatan: -</div>
+        </div>
+      </div>
+
+      <!-- Tombol Simpan / Cetak & Kirim ke Guru -->
+      <div class="prestasi-actions no-print">
+        <button class="btn-ctrl" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <button class="btn-big btn-sync" id="sendReportBtn" onclick="sendToGoogleSheet()">
+          ☁️ Kirim Hasil ke Guru
+        </button>
+      </div>
+      <p id="syncStatusMsg" class="sync-status no-print"></p>
+    </section>
+
+  </main>
+
+  <!-- Modal Umpan Balik Instan Ramah Anak -->
+  <div class="feedback-overlay" id="feedbackModal" style="display: none;">
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-emoji" id="feedbackEmoji">🎉</div>
+      <h2 id="feedbackTitle">Hebat! Jawabanmu benar!</h2>
+      <p id="feedbackSub">Kamu mendapatkan 1 bintang!</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
